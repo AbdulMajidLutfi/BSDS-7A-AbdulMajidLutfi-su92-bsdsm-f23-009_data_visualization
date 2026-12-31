@@ -1,0 +1,3 @@
+cohort,n,p_in,p_expanded,k,honest_mean,honest_sd,leaked_mean,leaked_sd,gap,chance,note
+pilot,200,31,496,10,0.5285,0.0359,0.6595,0.0189,0.131,0.525,"the honest number is the one you may report; the gap is what selecting on all the rows bought you, and it is worth nothing"
+full 9000,9000,31,496,10,0.4949,0.0046,0.5238,0.0025,0.0288,0.5017,"the honest number is the one you may report; the gap is what selecting on all the rows bought you, and it is worth nothing"
