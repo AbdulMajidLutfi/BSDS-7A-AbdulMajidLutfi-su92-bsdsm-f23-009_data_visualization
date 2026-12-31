@@ -1,0 +1,28 @@
+World Bank GDP per capita (NY.GDP.PCAP.CD) audit
+Downloaded: 2026-12-30; API lastupdated: 2026-12-16
+
+                              Audit check                                                                                    Result
+                     Raw observation rows                                                                                      3990
+                    Raw fields and dtypes country_id: str; api_country_name: str; iso3_raw: str; year_raw: str; gdp_pc_usd: float64
+                         Metadata records                                                                                       296
+                 Unmatched metadata joins                                                                                         0
+        Duplicate (country_id, year) rows                                                                                         0
+              Blank ISO3 observation rows                                                                                        75
+Repeated blank-ISO3/year rows after first                                                                                        60
+                  Aggregate rows excluded                                                                                       735
+                  Clean country-year rows                                                                                      3255
+                         Unique countries                                                                                       217
+                Missing country-year rows                                                                                         0
+                  Unique country-year key                                                                                      True
+                               Year range                                                                              2010 to 2024
+               Missing country GDP values                                                                                       102
+             Negative non-null GDP values                                                                                         0
+          Non-null country values in 2024                                                                                       200
+            GDP value range (current US$)                                                                      216.73 to 288,671.22
+
+Decisions
+                           What                                                                                          How detected                                                                                                        Rule applied  Rows affected
+Resolve observation country IDs          Left-join API country.id to metadata iso2Code; validate many-to-one and zero unmatched rows. Use metadata for ISO3, name, region, and income level; keep the World Bank ISO3 observation field for verification.           3990
+       Exclude aggregate series Metadata region equals 'Aggregates'; 735 rows are aggregates, including 75 with blank raw ISO3 codes.                                     Exclude aggregates from country comparisons; retain only country-level records.            735
+    Preserve missing GDP values                                                  Numeric value is null in country-level observations.              Keep the country-year row and null value; omit nulls only from summaries and plots, never impute zero.            102
+      Normalize annual date key                                                      API date is a year string spanning 2010 to 2024.                                    Retain integer year and create date as January 1 of that year for typed sorting.           3255
